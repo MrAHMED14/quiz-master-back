@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:generateQuizResponse xmlns:ns2="http://services.quiz.com/">
+      <return>{"status":"success","questions":[],"totalQuestions":0}</return>
+    </ns2:generateQuizResponse>
+  </S:Body>
+</S:Envelope>

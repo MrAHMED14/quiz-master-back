@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://services.quiz.com/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype"
+    targetNamespace="http://services.quiz.com/"
+    name="GradingServicePartner">
+
+    <types>
+        <xsd:schema targetNamespace="http://services.quiz.com/" elementFormDefault="unqualified">
+
+            <xsd:element name="gradeQuiz">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="studentAnswers" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="gradeQuizResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="return" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <message name="gradeQuiz">
+        <part name="parameters" element="tns:gradeQuiz"/>
+    </message>
+
+    <message name="gradeQuizResponse">
+        <part name="parameters" element="tns:gradeQuizResponse"/>
+    </message>
+
+    <portType name="GradingService">
+        <operation name="gradeQuiz">
+            <input message="tns:gradeQuiz"/>
+            <output message="tns:gradeQuizResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="GradingServiceBinding" type="tns:GradingService">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="gradeQuiz">
+            <soap:operation soapAction=""/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+    
+    <service name="GradingService">
+        <port name="GradingServicePort" binding="tns:GradingServiceBinding">
+            <soap:address location="http://localhost:8080/QuizSystemServices/GradingService"/>
+        </port>
+    </service>
+
+    <!-- Partner Link Type for BPEL -->
+    <plnk:partnerLinkType name="GradingServiceLinkType">
+        <plnk:role name="GradingServiceProvider" portType="tns:GradingService"/>
+    </plnk:partnerLinkType>
+
+</definitions>

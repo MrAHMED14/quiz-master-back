@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<casa xmlns="http://java.sun.com/xml/ns/casa" xmlns:ns1="http://services.quiz.com/" xmlns:ns2="http://orchestration.quiz.com/" xmlns:ns3="http://enterprise.netbeans.org/bpel/QuizProcess" xmlns:xlink="http://www.w3.org/2000/xlink">
+    <endpoints>
+        <endpoint endpoint-name="QuizServicePort" interface-name="ns1:QuizService" name="endpoint1" service-name="ns1:QuizService"/>
+        <endpoint endpoint-name="GradingServicePort" interface-name="ns1:GradingService" name="endpoint2" service-name="ns1:GradingService"/>
+        <endpoint endpoint-name="QuizOrchestrationPort" interface-name="ns2:QuizOrchestrationPortType" name="endpoint3" service-name="ns2:QuizOrchestrationService"/>
+        <endpoint display-name="client" endpoint-name="QuizOrchestrationProvider_myRole" file-path="QuizProcess.bpel" interface-name="ns2:QuizOrchestrationPortType" name="endpoint4" process-name="QuizProcess" service-name="ns3:client"/>
+        <endpoint display-name="quizService" endpoint-name="QuizServiceProvider_partnerRole" file-path="QuizProcess.bpel" interface-name="ns1:QuizService" name="endpoint5" process-name="QuizProcess" service-name="ns3:quizService"/>
+        <endpoint display-name="gradingService" endpoint-name="GradingServiceProvider_partnerRole" file-path="QuizProcess.bpel" interface-name="ns1:GradingService" name="endpoint6" process-name="QuizProcess" service-name="ns3:gradingService"/>
+    </endpoints>
+    <service-units>
+        <service-engine-service-unit artifacts-zip="QuizOrchestration.jar" component-name="sun-bpel-engine" defined="true" description="Represents this Service Unit" internal="true" name="QuizCompositeApp-QuizOrchestration" unit-name="QuizOrchestration" unknown="false" x="136" y="99">
+            <provides endpoint="endpoint4"/>
+            <consumes endpoint="endpoint5"/>
+            <consumes endpoint="endpoint6"/>
+        </service-engine-service-unit>
+        <binding-component-service-unit artifacts-zip="sun-http-binding.jar" component-name="sun-http-binding" description="Represents this Service Unit" name="QuizCompositeApp-sun-http-binding" unit-name="sun-http-binding">
+            <ports>
+                <port x="67" y="197">
+                    <link xlink:href="../jbiServiceUnits/QuizOrchestration/GradingServicePartner.wsdl#xpointer(/definitions/service[@name='GradingService']/port[@name='GradingServicePort'])" xlink:type="simple"/>
+                    <consumes endpoint="endpoint2"/>
+                    <provides endpoint="endpoint2"/>
+                </port>
+                <port x="67" y="118">
+                    <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizOrchestration.wsdl#xpointer(/definitions/service[@name='QuizOrchestrationService']/port[@name='QuizOrchestrationPort'])" xlink:type="simple"/>
+                    <consumes endpoint="endpoint3"/>
+                    <provides endpoint="endpoint3"/>
+                </port>
+                <port x="67" y="39">
+                    <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizServicePartner.wsdl#xpointer(/definitions/service[@name='QuizService']/port[@name='QuizServicePort'])" xlink:type="simple"/>
+                    <consumes endpoint="endpoint1"/>
+                    <provides endpoint="endpoint1"/>
+                </port>
+            </ports>
+        </binding-component-service-unit>
+    </service-units>
+    <connections>
+        <connection consumer="endpoint5" provider="endpoint1" state="unchanged"/>
+        <connection consumer="endpoint6" provider="endpoint2" state="unchanged"/>
+        <connection consumer="endpoint3" provider="endpoint4" state="unchanged"/>
+    </connections>
+    <porttypes>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/GradingServicePartner.wsdl#xpointer(/definitions/portType[@name='GradingService'])" xlink:type="simple"/>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizOrchestration.wsdl#xpointer(/definitions/portType[@name='QuizOrchestrationPortType'])" xlink:type="simple"/>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizServicePartner.wsdl#xpointer(/definitions/portType[@name='QuizService'])" xlink:type="simple"/>
+    </porttypes>
+    <bindings>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/GradingServicePartner.wsdl#xpointer(/definitions/binding[@name='GradingServiceBinding'])" xlink:type="simple"/>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizOrchestration.wsdl#xpointer(/definitions/binding[@name='QuizOrchestrationBinding'])" xlink:type="simple"/>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizServicePartner.wsdl#xpointer(/definitions/binding[@name='QuizServiceBinding'])" xlink:type="simple"/>
+    </bindings>
+    <services>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/GradingServicePartner.wsdl#xpointer(/definitions/service[@name='GradingService'])" xlink:type="simple"/>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizOrchestration.wsdl#xpointer(/definitions/service[@name='QuizOrchestrationService'])" xlink:type="simple"/>
+        <link xlink:href="../jbiServiceUnits/QuizOrchestration/QuizServicePartner.wsdl#xpointer(/definitions/service[@name='QuizService'])" xlink:type="simple"/>
+    </services>
+    <regions>
+        <region name="WSDL Endpoints" width="150"/>
+        <region name="JBI Modules" width="500"/>
+        <region name="External Modules" width="200"/>
+    </regions>
+</casa>

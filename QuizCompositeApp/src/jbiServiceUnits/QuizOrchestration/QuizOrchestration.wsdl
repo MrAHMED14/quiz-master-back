@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://orchestration.quiz.com/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype"
+    targetNamespace="http://orchestration.quiz.com/"
+    name="QuizOrchestration">
+
+    <types>
+        <xsd:schema targetNamespace="http://orchestration.quiz.com/" elementFormDefault="unqualified">
+
+            <!-- Request for generating quiz -->
+            <xsd:element name="GenerateQuizRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="topic" type="xsd:string"/>
+                        <xsd:element name="numberOfQuestions" type="xsd:int"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Response with quiz questions -->
+            <xsd:element name="GenerateQuizResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="quizData" type="xsd:string"/>
+                        <xsd:element name="quizId" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Request for grading quiz -->
+            <xsd:element name="GradeQuizRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="quizId" type="xsd:string"/>
+                        <xsd:element name="studentAnswers" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Response with grading results -->
+            <xsd:element name="GradeQuizResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="score" type="xsd:int"/>
+                        <xsd:element name="totalQuestions" type="xsd:int"/>
+                        <xsd:element name="percentage" type="xsd:double"/>
+                        <xsd:element name="details" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- Fault message -->
+            <xsd:element name="QuizFault">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="errorCode" type="xsd:string"/>
+                        <xsd:element name="errorMessage" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <!-- Messages -->
+    <message name="GenerateQuizRequestMsg">
+        <part name="parameters" element="tns:GenerateQuizRequest"/>
+    </message>
+
+    <message name="GenerateQuizResponseMsg">
+        <part name="parameters" element="tns:GenerateQuizResponse"/>
+    </message>
+
+    <message name="GradeQuizRequestMsg">
+        <part name="parameters" element="tns:GradeQuizRequest"/>
+    </message>
+
+    <message name="GradeQuizResponseMsg">
+        <part name="parameters" element="tns:GradeQuizResponse"/>
+    </message>
+
+    <message name="QuizFaultMsg">
+        <part name="parameters" element="tns:QuizFault"/>
+    </message>
+
+    <!-- Port Type -->
+    <portType name="QuizOrchestrationPortType">
+
+        <operation name="generateQuiz">
+            <input message="tns:GenerateQuizRequestMsg"/>
+            <output message="tns:GenerateQuizResponseMsg"/>
+            <fault name="fault" message="tns:QuizFaultMsg"/>
+        </operation>
+
+        <operation name="gradeQuiz">
+            <input message="tns:GradeQuizRequestMsg"/>
+            <output message="tns:GradeQuizResponseMsg"/>
+            <fault name="fault" message="tns:QuizFaultMsg"/>
+        </operation>
+
+    </portType>
+
+    <!-- Binding -->
+    <binding name="QuizOrchestrationBinding" type="tns:QuizOrchestrationPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="generateQuiz">
+            <soap:operation soapAction="generateQuiz"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+            <fault name="fault">
+                <soap:fault name="fault" use="literal"/>
+            </fault>
+        </operation>
+
+        <operation name="gradeQuiz">
+            <soap:operation soapAction="gradeQuiz"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+            <fault name="fault">
+                <soap:fault name="fault" use="literal"/>
+            </fault>
+        </operation>
+
+    </binding>
+
+    <!-- Service -->
+    <service name="QuizOrchestrationService">
+        <port name="QuizOrchestrationPort" binding="tns:QuizOrchestrationBinding">
+            <soap:address location="http://localhost:18181/QuizOrchestration"/>
+        </port>
+    </service>
+
+    <!-- Partner Link Type for BPEL -->
+    <plnk:partnerLinkType name="QuizOrchestrationLinkType">
+        <plnk:role name="QuizOrchestrationProvider" portType="tns:QuizOrchestrationPortType"/>
+    </plnk:partnerLinkType>
+
+</definitions>

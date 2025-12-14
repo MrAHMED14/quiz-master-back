@@ -1,0 +1,4 @@
+Bundle-Name: QuizCompositeApp
+Bundle-SymbolicName: QuizCompositeApp
+Bundle-ManifestVersion: 2
+Bundle-Version: 1.0.0

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" targetNamespace="http://services.quiz.com/" xmlns:tns="http://services.quiz.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="generateQuiz" type="tns:generateQuiz"/>
+
+  <xs:element name="generateQuizResponse" type="tns:generateQuizResponse"/>
+
+  <xs:element name="getAvailableTopics" type="tns:getAvailableTopics"/>
+
+  <xs:element name="getAvailableTopicsResponse" type="tns:getAvailableTopicsResponse"/>
+
+  <xs:complexType name="generateQuiz">
+    <xs:sequence>
+      <xs:element name="numberOfQuestions" type="xs:int"/>
+      <xs:element name="topic" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="generateQuizResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAvailableTopics">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAvailableTopicsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+

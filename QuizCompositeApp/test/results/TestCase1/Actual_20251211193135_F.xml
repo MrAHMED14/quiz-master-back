@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+  <SOAP-ENV:Body>
+    <SOAP-ENV:Fault>
+      <faultcode xmlns="">SOAP-ENV:Client</faultcode>
+      <faultstring xmlns="">fault</faultstring>
+      <detail xmlns="">
+        <QuizFault xmlns="http://orchestration.quiz.com/" xmlns:bpelx="http://www.sun.com/wsbpel/2.0/process/executable/SUNExtension/XPathFunctions" xmlns:bpws="http://docs.oasis-open.org/wsbpel/2.0/process/executable" xmlns:grade="http://services.quiz.com/" xmlns:orch="http://orchestration.quiz.com/" xmlns:quiz="http://services.quiz.com/" xmlns:tns="http://enterprise.netbeans.org/bpel/QuizProcess" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <errorCode xmlns="http://docs.oasis-open.org/wsbpel/2.0/process/executable">SYSTEM_ERROR</errorCode>
+          <errorMessage xmlns="http://docs.oasis-open.org/wsbpel/2.0/process/executable">An unexpected error occurred in the quiz process</errorMessage>
+        </QuizFault>
+      </detail>
+    </SOAP-ENV:Fault>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

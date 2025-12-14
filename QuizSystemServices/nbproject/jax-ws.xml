@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jax-ws xmlns="http://www.netbeans.org/ns/jax-ws/1">
+  <services>
+    <service name="QuestionService">
+      <implementation-class>com.quiz.services.QuestionService</implementation-class>
+    </service>
+    <service name="QuizService">
+      <implementation-class>com.quiz.services.QuizService</implementation-class>
+    </service>
+    <service name="GradingService">
+      <implementation-class>com.quiz.services.GradingService</implementation-class>
+    </service>
+  </services>
+  <clients/>
+</jax-ws>

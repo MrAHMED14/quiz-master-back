@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<process
+    name="QuizProcess"
+    targetNamespace="http://enterprise.netbeans.org/bpel/QuizProcess"
+    xmlns="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:orch="http://orchestration.quiz.com/"
+    xmlns:quiz="http://services.quiz.com/"
+    xmlns:grade="http://services.quiz.com/"
+    xmlns:tns="http://enterprise.netbeans.org/bpel/QuizProcess"
+    xmlns:bpelx="http://www.sun.com/wsbpel/2.0/process/executable/SUNExtension/XPathFunctions">
+
+    <!-- Import WSDL files -->
+    <import namespace="http://orchestration.quiz.com/"
+            location="QuizOrchestration.wsdl"
+            importType="http://schemas.xmlsoap.org/wsdl/"/>
+
+    <import namespace="http://services.quiz.com/"
+            location="QuizServicePartner.wsdl"
+            importType="http://schemas.xmlsoap.org/wsdl/"/>
+
+    <import namespace="http://services.quiz.com/"
+            location="GradingServicePartner.wsdl"
+            importType="http://schemas.xmlsoap.org/wsdl/"/>
+
+    <!-- Partner Links -->
+    <partnerLinks>
+        <!-- Client partner link -->
+        <partnerLink name="client"
+                     partnerLinkType="orch:QuizOrchestrationLinkType"
+                     myRole="QuizOrchestrationProvider"/>
+
+        <!-- Quiz Service partner link -->
+        <partnerLink name="quizService"
+                     partnerLinkType="quiz:QuizServiceLinkType"
+                     partnerRole="QuizServiceProvider"/>
+
+        <!-- Grading Service partner link -->
+        <partnerLink name="gradingService"
+                     partnerLinkType="grade:GradingServiceLinkType"
+                     partnerRole="GradingServiceProvider"/>
+    </partnerLinks>
+
+    <!-- Variables -->
+    <variables>
+        <!-- Input/Output for generateQuiz operation -->
+        <variable name="generateQuizInput" messageType="orch:GenerateQuizRequestMsg"/>
+        <variable name="generateQuizOutput" messageType="orch:GenerateQuizResponseMsg"/>
+
+        <!-- Input/Output for gradeQuiz operation -->
+        <variable name="gradeQuizInput" messageType="orch:GradeQuizRequestMsg"/>
+        <variable name="gradeQuizOutput" messageType="orch:GradeQuizResponseMsg"/>
+
+        <!-- Variables for calling QuizService -->
+        <variable name="quizServiceInput" messageType="quiz:generateQuiz"/>
+        <variable name="quizServiceOutput" messageType="quiz:generateQuizResponse"/>
+
+        <!-- Variables for calling GradingService -->
+        <variable name="gradingServiceInput" messageType="grade:gradeQuiz"/>
+        <variable name="gradingServiceOutput" messageType="grade:gradeQuizResponse"/>
+    </variables>
+    <sequence>
+        <pick name="OperationPick" createInstance="yes">
+
+            <!-- Branch 1: Generate Quiz -->
+            <onMessage partnerLink="client"
+                      operation="generateQuiz"
+                      portType="orch:QuizOrchestrationPortType"
+                      variable="generateQuizInput">
+                <sequence name="GenerateQuizSequence">
+
+                    <assign name="PrepareQuizServiceRequest">
+                        <copy>
+                            <from>$generateQuizInput.parameters/numberOfQuestions</from>
+                            <to>$quizServiceInput.parameters/numberOfQuestions</to>
+                        </copy>
+                        <copy>
+                            <from>$generateQuizInput.parameters/topic</from>
+                            <to>$quizServiceInput.parameters/topic</to>
+                        </copy>
+                    </assign>
+
+                    <!-- Invoke QuizService -->
+                    <invoke name="InvokeQuizService"
+                            partnerLink="quizService"
+                            operation="generateQuiz"
+                            portType="quiz:QuizService"
+                            inputVariable="quizServiceInput"
+                            outputVariable="quizServiceOutput"/>
+
+                    <!-- Prepare response -->
+                    <assign name="PrepareGenerateQuizResponse">
+                        <copy>
+                            <from>$quizServiceOutput.parameters/return</from>
+                            <to>$generateQuizOutput.parameters/quizData</to>
+                        </copy>
+                    </assign>
+
+                    <!-- Reply to client -->
+                    <reply name="ReplyGenerateQuiz"
+                           partnerLink="client"
+                           operation="generateQuiz"
+                           portType="orch:QuizOrchestrationPortType"
+                           variable="generateQuizOutput"/>
+
+                </sequence>
+            </onMessage>
+
+            <!-- Branch 2: Grade Quiz -->
+            <onMessage partnerLink="client"
+                      operation="gradeQuiz"
+                      portType="orch:QuizOrchestrationPortType"
+                      variable="gradeQuizInput">
+                <sequence name="GradeQuizSequence">
+
+                    <!-- Prepare request for GradingService -->
+                    <assign name="PrepareGradingServiceRequest"> 
+                        <copy>
+                            <from>$gradeQuizInput.parameters/studentAnswers</from>
+                            <to>$gradingServiceInput.parameters/studentAnswers</to>
+                        </copy>
+                    </assign>
+
+                    <!-- Invoke GradingService -->
+                    <invoke name="InvokeGradingService"
+                            partnerLink="gradingService"
+                            operation="gradeQuiz"
+                            portType="grade:GradingService"
+                            inputVariable="gradingServiceInput"
+                            outputVariable="gradingServiceOutput"/>
+
+                    <!-- Parse the grading response and prepare output -->
+                    <assign name="PrepareGradeQuizResponse"> 
+                        <copy>
+                            <from>$gradingServiceOutput.parameters/return</from>
+                            <to>$gradeQuizOutput.parameters/details</to>
+                        </copy>
+                    </assign>
+
+                    <!-- Reply to client -->
+                    <reply name="ReplyGradeQuiz"
+                           partnerLink="client"
+                           operation="gradeQuiz"
+                           portType="orch:QuizOrchestrationPortType"
+                           variable="gradeQuizOutput"/>
+
+                </sequence>
+            </onMessage>
+        </pick>
+    </sequence>
+</process>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.xmlsoap.org/soap/envelope/ http://schemas.xmlsoap.org/soap/envelope/">
+  <SOAP-ENV:Body>
+    <GenerateQuizResponse xmlns:msgns="http://orchestration.quiz.com/" xmlns="http://orchestration.quiz.com/">
+      <quizData xmlns="">{"status":"success","questions":[],"totalQuestions":0}</quizData>
+      <quizId xmlns="">QUIZ_2025-12-11T19:47:09.68+01:00</quizId>
+    </GenerateQuizResponse>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
